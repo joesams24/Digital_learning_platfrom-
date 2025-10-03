@@ -14,26 +14,84 @@
             <div class="header-content">
                 <h1 class="logo">
                     <i class="fas fa-graduation-cap"></i>
-                    Digital Learning Platform
+                    <span id="appTitle">Digital Learning Platform</span>
                 </h1>
                 <nav class="nav-menu">
-                    <a href="#" class="nav-link active" data-page="home">Home</a>
-                    <a href="#" class="nav-link" data-page="assessment">Assessment</a>
-                    <a href="#" class="nav-link" data-page="dashboard">Dashboard</a>
-                    <a href="#" class="nav-link" data-page="assignments">Assignments</a>
+                    <a href="#" class="nav-link active" data-page="home" id="navHome">Home</a>
+                    <a href="#" class="nav-link" data-page="assessment" id="navAssessment">Assessment</a>
+                    <a href="#" class="nav-link" data-page="dashboard" id="navDashboard">Dashboard</a>
+                    <a href="#" class="nav-link" data-page="assignments" id="navAssignments">Assignments</a>
                 </nav>
-                <div class="language-switcher">
-                    <select id="languageSelect">
-                        <option value="en">English</option>
-                        <option value="ta">தமிழ்</option>
-                        <option value="hi">हिन्दी</option>
-                    </select>
+                <div class="header-controls">
+                    <!-- Language Switcher -->
+                    <div class="language-switcher">
+                        <button class="language-btn" id="languageBtn">
+                            <i class="fas fa-globe"></i>
+                            <span id="currentLanguage">English</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="language-dropdown hidden" id="languageDropdown">
+                            <div class="language-option active" data-lang="en">
+                                <i class="fas fa-check"></i>
+                                <span>English</span>
+                            </div>
+                            <div class="language-option" data-lang="ta">
+                                <i class="fas fa-check"></i>
+                                <span>தமிழ்</span>
+                            </div>
+                            <div class="language-option" data-lang="hi">
+                                <i class="fas fa-check"></i>
+                                <span>हिन्दी</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="user-actions">
+                        <div class="user-menu">
+                            <button class="btn btn-primary" id="userMenuBtn">
+                                <i class="fas fa-user"></i>
+                                <span id="usernameDisplay">Student</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div class="user-dropdown hidden" id="userDropdown">
+                                <div class="user-info">
+                                    <strong id="dropdownUsername">Student</strong>
+                                    <span id="userEmail">student@school.edu</span>
+                                </div>
+                                <div class="dropdown-divider"></div>
+                                <a href="#" class="dropdown-item">
+                                    <i class="fas fa-cog"></i>
+                                    <span id="settingsText">Settings</span>
+                                </a>
+                                <a href="#" class="dropdown-item">
+                                    <i class="fas fa-question-circle"></i>
+                                    <span id="helpText">Help</span>
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <a href="#" class="dropdown-item logout-btn" id="logoutBtn">
+                                    <i class="fas fa-sign-out-alt"></i>
+                                    <span id="logoutText">Logout</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </header>
 
         <!-- Main Content -->
         <main class="main-content">
+            <!-- Authentication Required Message -->
+            <div id="authRequired" class="login-required hidden">
+                <i class="fas fa-lock"></i>
+                <h2 id="authRequiredTitle">Authentication Required</h2>
+                <p id="authRequiredMessage">Please login to access the platform.</p>
+                <button class="btn btn-primary" onclick="redirectToLogin()" id="loginRedirectBtn">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Go to Login
+                </button>
+            </div>
+
             <!-- Home Page -->
             <section id="home" class="page active">
                 <div class="welcome-section">
@@ -52,7 +110,7 @@
                             <p id="mathDesc">Access PDFs, lecture videos, and study materials.</p>
                             <button class="resource-btn" data-subject="math">
                                 <i class="fas fa-folder-open"></i>
-                                <span>View Resources</span>
+                                <span id="mathBtn">View Resources</span>
                             </button>
                         </div>
 
@@ -65,7 +123,7 @@
                             <p id="scienceDesc">Access PDFs, lecture videos, and study materials.</p>
                             <button class="resource-btn" data-subject="science">
                                 <i class="fas fa-folder-open"></i>
-                                <span>View Resources</span>
+                                <span id="scienceBtn">View Resources</span>
                             </button>
                         </div>
 
@@ -78,7 +136,7 @@
                             <p id="historyDesc">Access PDFs, lecture videos, and study materials.</p>
                             <button class="resource-btn" data-subject="history">
                                 <i class="fas fa-folder-open"></i>
-                                <span>View Resources</span>
+                                <span id="historyBtn">View Resources</span>
                             </button>
                         </div>
                     </div>
@@ -99,11 +157,11 @@
                             <div class="subject-icon">
                                 <i class="fas fa-calculator"></i>
                             </div>
-                            <h3>Mathematics</h3>
-                            <p>Algebra, Geometry, Calculus, Statistics</p>
+                            <h3 id="assessmentMathTitle">Mathematics</h3>
+                            <p id="assessmentMathDesc">Algebra, Geometry, Calculus, Statistics</p>
                             <button class="resource-btn" data-subject="math-assessment">
                                 <i class="fas fa-list"></i>
-                                <span>View Topics</span>
+                                <span id="assessmentMathBtn">View Topics</span>
                             </button>
                         </div>
 
@@ -112,11 +170,11 @@
                             <div class="subject-icon">
                                 <i class="fas fa-flask"></i>
                             </div>
-                            <h3>Science</h3>
-                            <p>Physics, Chemistry, Biology, Earth Science</p>
+                            <h3 id="assessmentScienceTitle">Science</h3>
+                            <p id="assessmentScienceDesc">Physics, Chemistry, Biology, Earth Science</p>
                             <button class="resource-btn" data-subject="science-assessment">
                                 <i class="fas fa-list"></i>
-                                <span>View Topics</span>
+                                <span id="assessmentScienceBtn">View Topics</span>
                             </button>
                         </div>
 
@@ -125,11 +183,11 @@
                             <div class="subject-icon">
                                 <i class="fas fa-monument"></i>
                             </div>
-                            <h3>History</h3>
-                            <p>Ancient, Medieval, Modern, World History</p>
+                            <h3 id="assessmentHistoryTitle">History</h3>
+                            <p id="assessmentHistoryDesc">Ancient, Medieval, Modern, World History</p>
                             <button class="resource-btn" data-subject="history-assessment">
                                 <i class="fas fa-list"></i>
-                                <span>View Topics</span>
+                                <span id="assessmentHistoryBtn">View Topics</span>
                             </button>
                         </div>
                     </div>
@@ -155,7 +213,7 @@
                                 <div class="stat-value">85%</div>
                                 <div class="stat-trend">
                                     <i class="fas fa-arrow-up"></i>
-                                    <span>5% from last month</span>
+                                    <span id="scoreTrend">5% from last month</span>
                                 </div>
                             </div>
                         </div>
@@ -169,7 +227,7 @@
                                 <div class="stat-value">24</div>
                                 <div class="stat-trend">
                                     <i class="fas fa-plus"></i>
-                                    <span>8 this month</span>
+                                    <span id="testsTrend">8 this month</span>
                                 </div>
                             </div>
                         </div>
@@ -183,7 +241,7 @@
                                 <div class="stat-value">18</div>
                                 <div class="stat-trend">
                                     <i class="fas fa-check"></i>
-                                    <span>All submitted</span>
+                                    <span id="assignmentsTrend">All submitted</span>
                                 </div>
                             </div>
                         </div>
@@ -204,7 +262,7 @@
                             </div>
                             <div class="performance-stats">
                                 <span>88%</span>
-                                <span>Last test: 92%</span>
+                                <span id="mathLastTest">Last test: 92%</span>
                             </div>
                         </div>
                         
@@ -218,7 +276,7 @@
                             </div>
                             <div class="performance-stats">
                                 <span>76%</span>
-                                <span>Last test: 80%</span>
+                                <span id="scienceLastTest">Last test: 80%</span>
                             </div>
                         </div>
                         
@@ -232,7 +290,7 @@
                             </div>
                             <div class="performance-stats">
                                 <span>92%</span>
-                                <span>Last test: 95%</span>
+                                <span id="historyLastTest">Last test: 95%</span>
                             </div>
                         </div>
                     </div>
@@ -245,28 +303,28 @@
                         <div class="activity-item">
                             <i class="fas fa-check-circle success"></i>
                             <div class="activity-info">
-                                <h4>Mathematics Test - Algebra</h4>
-                                <p>Completed • Score: 92%</p>
+                                <h4 id="activityMath">Mathematics Test - Algebra</h4>
+                                <p id="activityMathDesc">Completed • Score: 92%</p>
                             </div>
-                            <span class="activity-time">2 hours ago</span>
+                            <span class="activity-time" id="activityMathTime">2 hours ago</span>
                         </div>
                         
                         <div class="activity-item">
                             <i class="fas fa-upload primary"></i>
                             <div class="activity-info">
-                                <h4>Science Assignment</h4>
-                                <p>Submitted • Physics Lab Report</p>
+                                <h4 id="activityScience">Science Assignment</h4>
+                                <p id="activityScienceDesc">Submitted • Physics Lab Report</p>
                             </div>
-                            <span class="activity-time">1 day ago</span>
+                            <span class="activity-time" id="activityScienceTime">1 day ago</span>
                         </div>
                         
                         <div class="activity-item">
                             <i class="fas fa-check-circle success"></i>
                             <div class="activity-info">
-                                <h4>History Quiz</h4>
-                                <p>Completed • Score: 95%</p>
+                                <h4 id="activityHistory">History Quiz</h4>
+                                <p id="activityHistoryDesc">Completed • Score: 95%</p>
                             </div>
-                            <span class="activity-time">2 days ago</span>
+                            <span class="activity-time" id="activityHistoryTime">2 days ago</span>
                         </div>
                     </div>
                 </div>
@@ -341,22 +399,22 @@
                             <div class="submission-info">
                                 <i class="fas fa-file-pdf"></i>
                                 <div>
-                                    <h4>Algebra Problem Set</h4>
-                                    <p>Mathematics • Submitted: 2 hours ago</p>
+                                    <h4 id="submissionMath">Algebra Problem Set</h4>
+                                    <p id="submissionMathDesc">Mathematics • Submitted: 2 hours ago</p>
                                 </div>
                             </div>
-                            <span class="status pending">Under Review</span>
+                            <span class="status pending" id="submissionMathStatus">Under Review</span>
                         </div>
                         
                         <div class="submission-item">
                             <div class="submission-info">
                                 <i class="fas fa-file-word"></i>
                                 <div>
-                                    <h4>Physics Lab Report</h4>
-                                    <p>Science • Submitted: 1 day ago</p>
+                                    <h4 id="submissionScience">Physics Lab Report</h4>
+                                    <p id="submissionScienceDesc">Science • Submitted: 1 day ago</p>
                                 </div>
                             </div>
-                            <span class="status graded">Graded: 85%</span>
+                            <span class="status graded" id="submissionScienceStatus">Graded: 85%</span>
                         </div>
                     </div>
                 </div>
@@ -374,36 +432,7 @@
                     </button>
                 </div>
                 <div class="resources-list">
-                    <div class="resource-item">
-                        <i class="fas fa-file-pdf"></i>
-                        <div class="resource-info">
-                            <h4>Algebra Basics</h4>
-                            <p>PDF • 2.4 MB</p>
-                        </div>
-                        <button class="download-btn">
-                            <i class="fas fa-download"></i>
-                        </button>
-                    </div>
-                    <div class="resource-item">
-                        <i class="fas fa-file-pdf"></i>
-                        <div class="resource-info">
-                            <h4>Geometry Fundamentals</h4>
-                            <p>PDF • 3.1 MB</p>
-                        </div>
-                        <button class="download-btn">
-                            <i class="fas fa-download"></i>
-                        </button>
-                    </div>
-                    <div class="resource-item">
-                        <i class="fas fa-video"></i>
-                        <div class="resource-info">
-                            <h4>Calculus Lecture 1</h4>
-                            <p>Video • 45 min</p>
-                        </div>
-                        <button class="download-btn">
-                            <i class="fas fa-download"></i>
-                        </button>
-                    </div>
+                    <!-- Resources will be dynamically added here -->
                 </div>
             </div>
         </div>
@@ -418,22 +447,7 @@
                     </button>
                 </div>
                 <div class="topics-list">
-                    <div class="topic-item" data-topic="Algebra">
-                        <i class="fas fa-square-root-variable"></i>
-                        <span>Algebra</span>
-                    </div>
-                    <div class="topic-item" data-topic="Geometry">
-                        <i class="fas fa-shapes"></i>
-                        <span>Geometry</span>
-                    </div>
-                    <div class="topic-item" data-topic="Calculus">
-                        <i class="fas fa-infinity"></i>
-                        <span>Calculus</span>
-                    </div>
-                    <div class="topic-item" data-topic="Statistics">
-                        <i class="fas fa-chart-bar"></i>
-                        <span>Statistics</span>
-                    </div>
+                    <!-- Topics will be dynamically added here -->
                 </div>
             </div>
         </div>
